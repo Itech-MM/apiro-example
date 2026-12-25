@@ -8,16 +8,16 @@ Example Spring Boot REST API pre-configured with `apiro-spring-boot-starter` so 
 mvn spring-boot:run
 ```
 
-The API runs on `http://localhost:8080` and publishes its Apiro manifest at:
+The API runs on `http://localhost:8081` and publishes its Apiro manifest at:
 
-- Manifest URL: `http://localhost:8080/apiro/manifest`
+- Manifest URL: `http://localhost:8081/apiro/manifest`
 - Access token (`X-Apiro-Token`): `dev-apiro-token`
 - Exported manifest file: `target/apiro/manifest.json`
 
 ## Import into Apiro CLI
 
 ```bash
-apiro import shop --from http://localhost:8080/apiro/manifest --token dev-apiro-token
+apiro import shop --from http://localhost:8081/apiro/manifest --token dev-apiro-token
 ```
 
 ## Example endpoints
@@ -26,6 +26,7 @@ apiro import shop --from http://localhost:8080/apiro/manifest --token dev-apiro-
 - `POST /api/auth/login` — Returns `accessToken` (`demo` / `demo123`) for Bearer auth
 - `GET /api/products` — Filterable product catalog (`category`, `maxPrice`, `X-Currency`)
 - `POST /api/products` — Create a product with Bean Validation rules
+- `GET /api/products/summary` — Compact catalog summary (`category`, `maxPrice`) for Response Diff
 - `GET /api/products/{id}` — Fetch product by ID
 - `PUT /api/products/{id}` — Update product by ID
 - `DELETE /api/products/{id}` — Delete product by ID

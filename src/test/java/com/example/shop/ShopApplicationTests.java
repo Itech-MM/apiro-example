@@ -123,6 +123,16 @@ class ShopApplicationTests {
                 .andExpect(content().string(not(containsString("/internal/ping"))));
     }
 
+    @Test
+    void summaryReflectsFilters() throws Exception {
+        mockMvc.perform(get("/api/products/summary")
+                        .param("maxPrice", "45")
+                        .header(HttpHeaders.AUTHORIZATION, bearer()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.filters.maxPrice").value(45))
+                .andExpect(jsonPath("$.items[?(@.price > 45)]").isEmpty());
+    }
+
     private String bearer() throws Exception {
         String body = mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)

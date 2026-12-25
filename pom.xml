@@ -14,6 +14,7 @@
 	<groupId>com.example</groupId>
 	<artifactId>apiro-shop-example</artifactId>
 	<version>0.1.0</version>
+	<packaging>war</packaging>
 	<name>Apiro Shop Example</name>
 	<description>Example Spring Boot REST API pre-wired with Apiro SDK</description>
 
@@ -25,6 +26,11 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-tomcat</artifactId>
+			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -52,6 +58,7 @@
 	</dependencies>
 
 	<build>
+		<finalName>apiro-shop-example</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
